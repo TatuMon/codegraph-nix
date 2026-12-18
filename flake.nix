@@ -32,9 +32,9 @@
           version = "1.6.7";
           dontBuild = true;
 
-          src = fetchTarball {
+          src = builtins.fetchurl {
             url = "${meta.homepage}/releases/download/v${version}/${pname}-${codegraphTarget}.tar.gz";
-            sha256 = "sha256:1sndl2qrdmgshvkdyqr4h2k9vhwaha7yah6a759knm84rhiqnc42";
+            sha256 = import ./shaResolver.nix pkgs;
           };
 
           installPhase = ''
@@ -43,9 +43,9 @@
             mkdir -p $out/bin
             mkdir -p $out/lib
 
-            cp -r $src/bin/* $out/bin/
-            cp -r $src/lib/* $out/lib/
-            cp -r $src/node $out/
+            cp -r bin/* $out/bin/
+            cp -r lib/* $out/lib/
+            cp -r node $out/
 
             runHook postInstall
           '';
